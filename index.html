@@ -168,8 +168,15 @@
       .hotspot-home-phone { left: 62.4%; top: 58%; width: 90px; height: 76px; }
 
       .interactable.is-highlighted {
-        filter: drop-shadow(0 0 7px #ffe46d) drop-shadow(0 0 2px #fff3a1);
-        animation: object-glow 900ms steps(2, end) infinite alternate;
+        filter: drop-shadow(0 0 7px #ffe46d) drop-shadow(0 0 15px #f4cf4c);
+        animation: object-glow 900ms ease-in-out infinite alternate;
+      }
+
+      .interactable.is-highlighted > rect:first-of-type {
+        stroke: #ffe46d;
+        stroke-width: 12px;
+        stroke-opacity: .95;
+        animation: interactable-outline 900ms ease-in-out infinite alternate;
       }
 
       .sprite {
@@ -389,8 +396,12 @@
       [hidden] { display: none !important; }
 
       @keyframes object-glow {
-        from { filter: drop-shadow(0 0 4px #f4cf4c); }
-        to { filter: drop-shadow(0 0 10px #fff0a0) drop-shadow(0 0 3px #f4cf4c); }
+        from { filter: drop-shadow(0 0 7px #ffe46d) drop-shadow(0 0 15px #f4cf4c); }
+        to { filter: drop-shadow(0 0 12px #fff0a0) drop-shadow(0 0 22px #ffe46d); }
+      }
+      @keyframes interactable-outline {
+        from { stroke: #ffe46d; stroke-width: 12px; stroke-opacity: .85; }
+        to { stroke: #fff3a1; stroke-width: 18px; stroke-opacity: 1; }
       }
       @keyframes sprite-idle {
         0%, 100% { transform: translateY(0); }
@@ -1222,6 +1233,7 @@
 
     <audio id="chapterMusic" src="assets/bespolezno.mp3" preload="auto" loop></audio>
     <audio id="chapterTwoMusic" src="assets/grisha-sirotkin.mp3" preload="auto" loop></audio>
+    <audio id="chapterThreeMusic" src="assets/vetrom-snegom-znoem-khaski.mp3" preload="auto" loop></audio>
 
     <script>
       const world = document.getElementById("world");
@@ -1248,6 +1260,7 @@
       const startButton = document.getElementById("startButton");
       const chapterMusic = document.getElementById("chapterMusic");
       const chapterTwoMusic = document.getElementById("chapterTwoMusic");
+      const chapterThreeMusic = document.getElementById("chapterThreeMusic");
       const musicToggle = document.getElementById("musicToggle");
       const fridgeHotspot = document.getElementById("fridgeHotspot");
       const homeDoorHotspot = document.getElementById("homeDoorHotspot");
@@ -1469,6 +1482,8 @@
         gameControls.hidden = false;
         chapterTwoMusic.pause();
         chapterTwoMusic.currentTime = 0;
+        chapterThreeMusic.pause();
+        chapterThreeMusic.currentTime = 0;
         activeMusic = chapterMusic;
         startMusic(true);
         setRoom();
@@ -1494,6 +1509,8 @@
       function startChapterTwo() {
         chapterMusic.pause();
         chapterMusic.currentTime = 0;
+        chapterThreeMusic.pause();
+        chapterThreeMusic.currentTime = 0;
         activeMusic = chapterTwoMusic;
         startMusic(true);
         titlePanel.hidden = true;
@@ -1639,7 +1656,8 @@
       function startChapterThree() {
         chapterTwoMusic.pause();
         chapterTwoMusic.currentTime = 0;
-        musicToggle.hidden = true;
+        activeMusic = chapterThreeMusic;
+        startMusic(true);
         titlePanel.hidden = true;
         gameControls.hidden = false;
         choices.hidden = true;
